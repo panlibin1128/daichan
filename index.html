@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>待产住院清单</title>
+<style>
+  :root {
+    --bg: #fbf8f6;
+    --card: #ffffff;
+    --text: #2f2a28;
+    --muted: #8a807b;
+    --line: #ece4df;
+    --accent: #d97a6c;
+    --accent-soft: #fbe9e5;
+    --ok: #4f9a7a;
+    --warn: #c0692b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251, 248, 246, 0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+  .top { display: flex; align-items: center; gap: 12px; padding: 12px 0 8px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; flex: 1; white-space: nowrap; }
+  .progress-box { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .bar { width: 140px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+  nav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; }
+  nav button, .tool {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    padding: 5px 12px; border-radius: 16px; font-size: 14px; cursor: pointer; white-space: nowrap;
+  }
+  nav button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tools { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 0 10px; }
+  .tool { font-size: 13px; padding: 3px 10px; }
+  .tool.on { background: var(--accent-soft); border-color: var(--accent); }
+
+  main { padding: 16px 0 60px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .intro { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 14px;
+  }
+  h2 { font-size: 18px; margin: 0 0 8px; display: flex; align-items: baseline; gap: 8px; }
+  h2 .count { font-size: 13px; font-weight: normal; color: var(--muted); }
+  h2 .count.done { color: var(--ok); }
+  h3 { font-size: 15px; margin: 12px 0 4px; color: var(--accent); }
+  p { margin: 6px 0; }
+  .lead { color: var(--muted); font-size: 14px; }
+
+  ul.items { list-style: none; padding: 0; margin: 4px 0; }
+  ul.items li { border-bottom: 1px dashed var(--line); padding: 6px 0; }
+  ul.items li:last-child { border-bottom: none; }
+  .row { display: flex; align-items: flex-start; gap: 10px; }
+  .row label { flex: 1; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+  .row input[type=checkbox] {
+    width: 20px; height: 20px; margin-top: 4px; accent-color: var(--ok); flex-shrink: 0; cursor: pointer;
+  }
+  li.checked .text { color: var(--muted); text-decoration: line-through; }
+  .note-btn {
+    border: none; background: none; color: var(--muted); font-size: 13px; cursor: pointer; padding: 2px 4px;
+    flex-shrink: 0;
+  }
+  .note-btn.has { color: var(--accent); }
+  .note {
+    display: none; width: calc(100% - 30px); margin: 6px 0 2px 30px;
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 14px;
+    resize: vertical; min-height: 36px; background: #fffdfc;
+  }
+  .note.show { display: block; }
+  .note-view { margin-left: 30px; font-size: 13px; color: var(--accent); white-space: pre-wrap; }
+  .hide-done li.checked { display: none; }
+
+  .tip {
+    background: var(--accent-soft); border-left: 3px solid var(--accent);
+    padding: 6px 12px; border-radius: 0 8px 8px 0; margin: 8px 0; font-size: 15px;
+  }
+  .plain { margin: 4px 0; padding-left: 22px; }
+  .plain li { margin: 2px 0; }
+  .warn { color: var(--warn); font-weight: bold; }
+  .sign { text-align: right; color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px 0 40px; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  button, label { -webkit-tap-highlight-color: transparent; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 12px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+    .top { padding: 8px 0 6px; gap: 8px; flex-wrap: nowrap; }
+    h1 { font-size: 17px; }
+    .progress-box { font-size: 12px; gap: 6px; }
+    .bar { width: 70px; }
+    nav { padding-bottom: 6px; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    nav button { padding: 7px 14px; font-size: 14px; }
+    .tools { gap: 5px; padding: 2px 0 8px; }
+    .tool { padding: 4px 10px; }
+    main { padding: 12px 0 40px; padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+    section.card { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; }
+    h2 { font-size: 17px; }
+    /* 加大点按区域 */
+    ul.items li { padding: 9px 0; }
+    .row input[type=checkbox] { width: 24px; height: 24px; margin-top: 1px; }
+    .note-btn { padding: 4px 8px; font-size: 14px; }
+    .note, .note-view { margin-left: 34px; width: calc(100% - 34px); }
+    .note { font-size: 16px; } /* ≥16px 防止 iOS 聚焦时自动放大 */
+    /* 表格在窄屏改为卡片 */
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+    td { border: none; border-bottom: 1px dashed var(--line); padding: 6px 10px; }
+    td:last-child { border-bottom: none; }
+    td:first-child { background: var(--accent-soft); font-weight: bold; }
+    td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); }
+  }
+  @media print {
+    header nav, .tools, .note-btn, footer { display: none !important; }
+    header { position: static; }
+    .page { display: block !important; page-break-after: always; }
+    .hide-done li.checked { display: list-item; }
+    section.card { border: none; padding: 0; }
+    .note { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>待产住院清单</h1>
+      <div class="progress-box">
+        <div class="bar"><i id="bar"></i></div>
+        <span id="progress">0 / 0</span>
+      </div>
+    </div>
+    <nav id="nav">
+      <button data-page="p-ward" class="active">住院所需物品</button>
+      <button data-page="p-clinic">门诊有约</button>
+      <button data-page="p-diff">两张单子不一致处</button>
+    </nav>
+    <div class="tools">
+      <button class="tool" id="btn-hide">隐藏已准备</button>
+      <button class="tool" id="btn-export">导出记录</button>
+      <button class="tool" id="btn-import">导入记录</button>
+      <button class="tool" id="btn-print">打印</button>
+      <button class="tool" id="btn-reset">清空记录</button>
+      <input type="file" id="file-import" accept=".json,application/json" hidden>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ========== 一、住院所需物品 ========== -->
+  <div class="page active" id="p-ward">
+    <p class="intro">整理自两张医院打印单的照片，按原单文字转录。第一张《住院所需物品》未印医院名称；第二张《门诊有约》落款为浙江大学医学院附属第一医院，2023-01-01。</p>
+
+    <section class="card">
+      <h2>平产所需物品 <span class="count"></span></h2>
+      <p class="lead">请自备以下物品：</p>
+      <ul class="items">
+        <li data-id="pc-1">奶杯 ×1</li>
+        <li data-id="pc-2">产褥垫（60×90 cm）20–30 片</li>
+        <li data-id="pc-3">一次性备皮刀</li>
+        <li data-id="pc-4">胎心监护带</li>
+        <li data-id="pc-5">软勺</li>
+        <li data-id="pc-6">纸尿裤</li>
+        <li data-id="pc-7">新生儿小帽子</li>
+        <li data-id="pc-8">宝宝防抓手套</li>
+        <li data-id="pc-9">如需温馨陪伴需自备鞋套及口罩</li>
+      </ul>
+      <div class="tip">※ 防盗腕带 1 条需医院购买</div>
+      <p><b>备注：</b>※奶杯是有刻度的小量杯，不是奶瓶</p>
+    </section>
+
+    <section class="card">
+      <h2>剖宫产所需物品 <span class="count"></span></h2>
+      <p class="lead">请自备以下物品：</p>
+      <ul class="items">
+        <li data-id="cs-1">奶杯 ×1</li>
+        <li data-id="cs-2">产褥垫（60×90 cm）20–30 片</li>
+        <li data-id="cs-3">一次性备皮刀</li>
+        <li data-id="cs-4">胎心监护带</li>
+        <li data-id="cs-5">软勺</li>
+        <li data-id="cs-6">纸尿裤</li>
+        <li data-id="cs-7">新生儿小帽子</li>
+        <li data-id="cs-8">宝宝防抓手套</li>
+        <li data-id="cs-9">腹带 1～2 条</li>
+        <li data-id="cs-10">冷敷舒</li>
+        <li data-id="cs-11">防血栓弹力袜（S/M/L）</li>
+      </ul>
+      <div class="tip">※ 防盗腕带 1 条需医院购买</div>
+    </section>
+
+    <section class="card">
+      <h2>生活用品 <span class="count"></span></h2>
+      <h3>孕妇</h3>
+      <ul class="items">
+        <li data-id="lv-m-1">牙刷、牙膏</li>
+        <li data-id="lv-m-2">脸盆、毛巾</li>
+        <li data-id="lv-m-3">防滑拖鞋</li>
+        <li data-id="lv-m-4">弯头吸管、水杯</li>
+        <li data-id="lv-m-5">调羹、筷子</li>
+        <li data-id="lv-m-6">纸巾</li>
+        <li data-id="lv-m-7">手机充电器等生活用品</li>
+      </ul>
+      <h3>新生儿</h3>
+      <ul class="items">
+        <li data-id="lv-b-1">棉柔巾</li>
+        <li data-id="lv-b-2">一次性垫巾（尺寸至少 50×60 cm）</li>
+        <li data-id="lv-b-3">纸尿裤</li>
+        <li data-id="lv-b-4">小脸盆</li>
+      </ul>
+      <h3>产妇</h3>
+      <ul class="items">
+        <li data-id="lv-p-1">内裤（一次性内裤）</li>
+        <li data-id="lv-p-2">产褥垫</li>
+        <li data-id="lv-p-3">产妇用卫生巾</li>
+      </ul>
+      <div class="tip">温馨提示：住院期间请勿佩戴首饰。</div>
+      <p><b>备注</b></p>
+      <ul class="plain">
+        <li>请勿携带烧水壶、电饭锅等电器。</li>
+        <li>病区提供一把热水壶，陪客躺椅，护士站墙上设有便民箱（内有吹风机、指甲剪等生活用物）。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>食物 <span class="count"></span></h2>
+      <ul class="items">
+        <li data-id="fd-1">脉动、红牛等功能饮料（备注：补充产妇能量、增加体力）</li>
+      </ul>
+      <ul class="plain">
+        <li>医院也可订自然分娩特供餐饮以及产后月子餐</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>证件资料 <span class="count"></span></h2>
+      <ul class="items">
+        <li data-id="id-1">孕妇身份证原件</li>
+        <li data-id="id-2">孕产妇保健册</li>
+        <li data-id="id-3">门诊产检所有资料</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>出院用物 <span class="count"></span></h2>
+      <h3>婴儿</h3>
+      <ul class="items">
+        <li data-id="out-b-1">衣裤数套</li>
+        <li data-id="out-b-2">帽子</li>
+        <li data-id="out-b-3">小包被</li>
+      </ul>
+      <h3>妈妈</h3>
+      <ul class="items">
+        <li data-id="out-m-1">合适的衣着</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ========== 二、门诊有约 ========== -->
+  <div class="page" id="p-clinic">
+    <section class="card">
+      <p>尊敬的孕妈妈：</p>
+      <p>欢迎您来总部一期或者庆春院区产科门诊行产前检查。为了更好地保障母胎安全，希望您知晓以下事项：</p>
+    </section>
+
+    <section class="card">
+      <h2>1. 产前检查</h2>
+      <p>需携带您在社区建立的《围产保健手册》并出示给门诊接诊医生。</p>
+      <p><b>检查期限：</b></p>
+      <ul class="plain">
+        <li>24–28 周之间每 2–3 周一次</li>
+        <li>28–36 周之间每 2 周一次</li>
+        <li>36–40 周每周一次</li>
+        <li>超过预产期每三天一次</li>
+        <li>有高危因素的孕妇务必遵循医嘱，增加产检次数</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. 胎动</h2>
+      <p class="warn">请关注胎动，26 周后若有胎动异常务必立即看产科急诊。</p>
+      <p>胎动计数：孕 28 周后建议每天自我监测胎动。每天早、中、晚固定时间各检测 1 小时，每小时有效胎动不小于 3 次；或将三个小时胎动相加，不小于 12 次为正常。</p>
+      <p>有效胎动指：5 分钟之内的连续胎动算一次有效胎动；</p>
+      <p>若每小时胎动小于 3 次，或感觉胎动频繁或减少，请及时就诊。</p>
+      <div class="tip">注意：胎动的强弱和次数因人而异，个体差异很大，所以请固定时间检测胎动；计数胎动时，孕妈妈最好采用左侧卧位或自觉舒服的姿势，环境要安静，思想要集中，心情要放松。</div>
+    </section>
+
+    <section class="card">
+      <h2>3. 胎心监护</h2>
+      <p>普通孕妇孕 32 周开始胎心监护，高危孕妇孕 26 周–28 周开始胎心监护。<b>胎心监护带 2 条请提前准备。</b></p>
+    </section>
+
+    <section class="card">
+      <h2>4. 营养、体重与运动</h2>
+      <p><b>孕期需要科学增加营养；控制体重，适度运动。</b></p>
+      <p>全孕期体重增加要求控制在 12.5Kg之内。胎儿体重最好控制在 5–6 斤。宝宝体重过大，将会增加产前、产时和产后母胎风险。</p>
+    </section>
+
+    <section class="card">
+      <h2>5. 异常情况</h2>
+      <p class="warn">孕期若有胸闷、心悸、腹痛、阴道流血流液等异常表现，请立即看急诊！</p>
+      <p>若您挂了产科门诊的号，请告知 3 楼 B 区产科门诊的护士小姐！</p>
+    </section>
+
+    <section class="card">
+      <h2>6. 急诊与病房位置</h2>
+      <p>产科急诊位于一楼急诊室 5 号诊间，孕妇到急诊室后立即到分诊台；产科病房位于 2 号楼六楼，产前病房和产房位于西区，产后病房位于东区。庆春院区只设立日间产科门诊，负责 26 周之前的平诊孕妇。</p>
+    </section>
+
+    <section class="card">
+      <h2>7. 无痛分娩和一体化产房</h2>
+      <p>我院为孕妇配有无痛分娩和一体化产房。如需预约一体化产房，请关注「浙一产科」公众号，点击下方第 3 个子菜单「LDR 预约」，点击「预约通道」，扫描弹出的二维码进行预约。</p>
+    </section>
+
+    <section class="card">
+      <h2>8. 住院携带 <span class="count"></span></h2>
+      <p>住院时请务必携带：</p>
+      <ul class="items">
+        <li data-id="cl-1">夫妻双方身份证原件</li>
+        <li data-id="cl-2">产褥垫（2 包起，≥60×90 cm）</li>
+        <li data-id="cl-3">婴儿纸尿裤</li>
+        <li data-id="cl-4">纸巾</li>
+        <li data-id="cl-5">日常洗漱用品</li>
+        <li data-id="cl-6">防滑拖鞋等</li>
+      </ul>
+      <p>祝愿您和宝宝健康平安！</p>
+      <div class="sign">浙江大学医学院附属第一医院<br>产科全体医务人员<br>2023-01-01</div>
+    </section>
+  </div>
+
+  <!-- ========== 两张单子不一致处 ========== -->
+  <div class="page" id="p-diff">
+    <section class="card">
+      <h2>两张单子不一致处</h2>
+      <table>
+        <thead>
+          <tr><th>项目</th><th>《住院所需物品》</th><th>《门诊有约》第 8 条 / 相关</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>身份证</td><td data-label="《住院所需物品》">孕妇身份证原件</td><td data-label="《门诊有约》第 8 条 / 相关">夫妻双方身份证原件</td></tr>
+          <tr><td>产褥垫</td><td data-label="《住院所需物品》">60×90 cm，20–30 片</td><td data-label="《门诊有约》第 8 条 / 相关">2 包起，≥60×90 cm</td></tr>
+          <tr><td>胎心监护带</td><td data-label="《住院所需物品》">未写条数</td><td data-label="《门诊有约》第 8 条 / 相关">2 条，请提前准备</td></tr>
+        </tbody>
+      </table>
+      <p class="tip">以医院当场要求为准。</p>
+    </section>
+  </div>
+
+</main>
+
+<footer>记录只保存在本浏览器中；换设备或清理浏览器数据前，请先“导出记录”备份。</footer>
+
+<script>
+(function () {
+  var STORE_KEY = 'daichan-checklist-v1';
+  var state = load();
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { items: {} }; }
+    catch (e) { return { items: {} }; }
+  }
+  function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  function rec(id) { return state.items[id] || (state.items[id] = { checked: false, note: '' }); }
+
+  // 把每个 <li data-id> 变成 复选框 + 备注
+  var lis = document.querySelectorAll('ul.items li[data-id]');
+  lis.forEach(function (li) {
+    var id = li.dataset.id;
+    var text = li.textContent.trim();
+    li.innerHTML =
+      '<div class="row">' +
+        '<label><input type="checkbox"><span class="text"></span></label>' +
+        '<button class="note-btn" type="button">备注</button>' +
+      '</div>' +
+      '<div class="note-view"></div>' +
+      '<textarea class="note" rows="1" placeholder="数量、品牌、价格、放在哪个包里……"></textarea>';
+    li.querySelector('.text').textContent = text;
+
+    var cb = li.querySelector('input');
+    var btn = li.querySelector('.note-btn');
+    var ta = li.querySelector('.note');
+    var view = li.querySelector('.note-view');
+
+    function render() {
+      var r = state.items[id] || {};
+      cb.checked = !!r.checked;
+      li.classList.toggle('checked', !!r.checked);
+      ta.value = r.note || '';
+      view.textContent = ta.classList.contains('show') ? '' : (r.note || '');
+      btn.classList.toggle('has', !!r.note);
+    }
+    li._render = render;
+
+    cb.addEventListener('change', function () {
+      rec(id).checked = cb.checked; save(); render(); updateCounts();
+    });
+    btn.addEventListener('click', function () {
+      ta.classList.toggle('show');
+      if (ta.classList.contains('show')) ta.focus();
+      render();
+    });
+    ta.addEventListener('input', function () { rec(id).note = ta.value; save(); });
+    ta.addEventListener('blur', function () { ta.classList.remove('show'); render(); });
+    render();
+  });
+
+  function updateCounts() {
+    var total = 0, done = 0;
+    document.querySelectorAll('section.card').forEach(function (sec) {
+      var c = sec.querySelector('h2 .count');
+      var items = sec.querySelectorAll('ul.items li[data-id]');
+      if (!items.length) return;
+      var d = sec.querySelectorAll('ul.items li.checked').length;
+      total += items.length; done += d;
+      if (c) {
+        c.textContent = d + ' / ' + items.length;
+        c.classList.toggle('done', d === items.length);
+      }
+    });
+    document.getElementById('progress').textContent = '已准备 ' + done + ' / ' + total;
+    document.getElementById('bar').style.width = (total ? done / total * 100 : 0) + '%';
+  }
+  updateCounts();
+
+  // 页签切换
+  var navBtns = document.querySelectorAll('#nav button');
+  function showPage(pid) {
+    navBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.page === pid); });
+    document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('active', p.id === pid); });
+    state.page = pid; save();
+    window.scrollTo(0, 0);
+  }
+  navBtns.forEach(function (b) { b.addEventListener('click', function () { showPage(b.dataset.page); }); });
+  if (state.page && document.getElementById(state.page)) showPage(state.page);
+
+  // 隐藏已准备
+  var hideBtn = document.getElementById('btn-hide');
+  function applyHide() {
+    document.body.classList.toggle('hide-done', !!state.hideDone);
+    hideBtn.classList.toggle('on', !!state.hideDone);
+    hideBtn.textContent = state.hideDone ? '显示全部' : '隐藏已准备';
+  }
+  hideBtn.addEventListener('click', function () { state.hideDone = !state.hideDone; save(); applyHide(); });
+  applyHide();
+
+  // 导出 / 导入 / 清空 / 打印
+  document.getElementById('btn-export').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    var d = new Date();
+    var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    a.href = URL.createObjectURL(blob);
+    a.download = '待产清单记录_' + stamp + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  var fileInput = document.getElementById('file-import');
+  document.getElementById('btn-import').addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function () {
+    var f = fileInput.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(reader.result);
+        if (!data || typeof data.items !== 'object') throw new Error('格式不对');
+        if (!confirm('导入会覆盖当前的勾选和备注，确定吗？')) return;
+        state = data; save(); refreshAll();
+      } catch (e) { alert('导入失败：文件不是本页导出的记录。'); }
+      fileInput.value = '';
+    };
+    reader.readAsText(f);
+  });
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    if (!confirm('确定清空所有勾选和备注吗？建议先“导出记录”备份。')) return;
+    state = { items: {}, page: state.page }; save(); refreshAll();
+  });
+  document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
+
+  function refreshAll() {
+    lis.forEach(function (li) { li._render(); });
+    updateCounts(); applyHide();
+  }
+})();
+</script>
+</body>
+</html>
