@@ -133,7 +133,160 @@
     td:first-child { background: var(--accent-soft); font-weight: bold; }
     td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); }
   }
+  /* ================= 插画与动效 ================= */
+  .hero {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; margin-bottom: 14px;
+  }
+  .hero svg.scene { display: block; width: 100%; height: auto; }
+  .hero-cap { padding: 10px 14px 12px; }
+  .hero-cap .title { font-weight: bold; font-size: 16px; }
+  .hero-cap .title em { font-style: normal; color: var(--accent); }
+  .hero-cap .sub { font-size: 13px; color: var(--muted); }
+
+  .s-name { font-size: 10px; font-weight: bold; fill: #3f6136; text-anchor: middle; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 3px; }
+  .s-baby { font-size: 10px; font-weight: bold; fill: #e0607e; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  .fb { transform-box: fill-box; }
+  .sun-rays { transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
+  .sun-face { transform-box: fill-box; transform-origin: center; animation: bob 3s ease-in-out infinite; }
+  .cloud { animation: drift 46s linear infinite; }
+  .cloud.c2 { animation-duration: 64s; animation-delay: -30s; }
+  .cloud.c3 { animation-duration: 80s; animation-delay: -55s; }
+  .grass { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 2.6s ease-in-out infinite alternate; }
+  .grass:nth-of-type(2n) { animation-duration: 3.1s; animation-delay: -1s; }
+  .grass:nth-of-type(3n) { animation-duration: 2.2s; animation-delay: -.5s; }
+  .flower { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; }
+  .blink { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+  .blink.b2 { animation-delay: 1.3s; }
+  .blink.b3 { animation-delay: 2.6s; }
+  .blink.b4 { animation-delay: 3.4s; }
+  .wave { transform-box: view-box; transform-origin: 114px 110px; animation: wave 1.4s ease-in-out infinite alternate; }
+  .dad, .mom { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 3.2s ease-in-out infinite; }
+  .mom { animation-delay: -1.6s; }
+  .belly-heart { transform-box: fill-box; transform-origin: center; animation: beat 1.2s ease-in-out infinite; }
+  .belly-glow { transform-box: fill-box; transform-origin: center; animation: glow 2.4s ease-in-out infinite; }
+  .fh { opacity: 0; transform-box: view-box; transform-origin: 0 0; animation: floatUp 4.5s ease-out infinite; }
+  .fh.f2 { animation-delay: 1.5s; }
+  .fh.f3 { animation-delay: 3s; }
+  .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite; }
+  .tail-o { transform-box: view-box; transform-origin: 74px 163px; animation: wag 1.6s ease-in-out infinite alternate; }
+  .tail-t { transform-box: view-box; transform-origin: 303px 160px; animation: wag 2.2s ease-in-out infinite alternate-reverse; }
+  .tabby-head { transform-box: view-box; transform-origin: 272px 150px; animation: look 5s ease-in-out infinite; }
+  .ocat { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 2.8s ease-in-out infinite; }
+  .butterfly { animation: flutter-path 9s ease-in-out infinite; }
+  .wing { transform-box: fill-box; animation: flap .28s ease-in-out infinite alternate; }
+  .wing.l { transform-origin: 100% 50%; }
+  .wing.r { transform-origin: 0% 50%; }
+
+  /* 进度小路：胖虎走向晴野的摇篮 */
+  .trail { display: flex; align-items: flex-end; gap: 6px; padding: 0 14px; }
+  .trail-track { position: relative; flex: 1; height: 34px; --p: 0; }
+  .trail-track::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 0;
+    border-bottom: 2px dashed #e5d6cd;
+  }
+  .trail-fill {
+    position: absolute; left: 0; bottom: 3px; height: 4px; border-radius: 2px;
+    width: calc(var(--p) * 100%); background: linear-gradient(90deg, #ffd27a, var(--accent));
+    transition: width .6s ease;
+  }
+  .walker {
+    position: absolute; bottom: 5px; width: 40px; height: 28px;
+    left: calc(var(--p) * (100% - 40px)); transition: left .8s cubic-bezier(.4,1.4,.6,1);
+  }
+  .walker svg { width: 40px; height: 28px; display: block; animation: hop .5s ease-in-out infinite alternate; }
+  .walker .leg { transform-box: fill-box; transform-origin: 50% 0; animation: step .5s ease-in-out infinite alternate; }
+  .walker .leg.alt { animation-direction: alternate-reverse; }
+  .walker .wtail { transform-box: fill-box; transform-origin: 100% 100%; animation: wag 1s ease-in-out infinite alternate; }
+  .walker .walker-heart { opacity: 0; }
+  .walker.arrived svg { animation: none; }
+  .walker.arrived .leg { animation: none; }
+  .walker.arrived .walker-heart { opacity: 1; transform-box: fill-box; transform-origin: center; animation: beat 1s ease-in-out infinite; }
+  .crib { width: 44px; text-align: center; flex-shrink: 0; }
+  .crib svg { width: 40px; height: 32px; display: block; margin: 0 auto; }
+  .crib .rock { transform-box: fill-box; transform-origin: 50% 0; animation: rock 2.4s ease-in-out infinite; }
+  .crib span { font-size: 11px; color: #e0607e; font-weight: bold; }
+  .trail-text { font-size: 13px; color: var(--muted); padding: 4px 14px 12px; }
+  .trail-text b { color: var(--accent); }
+
+  /* 一组全部备齐：隐藏模式下显示睡觉的小猫 */
+  .done-msg { display: none; align-items: center; gap: 10px; color: var(--ok); font-size: 14px; padding: 6px 0; }
+  .done-msg svg { width: 64px; height: 40px; flex-shrink: 0; }
+  .hide-done section.all-done .done-msg { display: flex; }
+  .zzz { font-size: 9px; fill: #9aa9c9; font-weight: bold; opacity: 0; animation: zzz 3s ease-out infinite; }
+  .zzz.z2 { animation-delay: 1s; }
+  .zzz.z3 { animation-delay: 2s; }
+  .sleep-breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 2.6s ease-in-out infinite; }
+
+  /* 飘散的小爪印/爱心 */
+  .particle { position: fixed; z-index: 50; pointer-events: none; width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+  .particle svg { width: 100%; height: 100%; display: block; }
+
+  /* 全部完成的庆祝弹窗 */
+  .celebrate {
+    position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center;
+    background: rgba(47, 42, 40, .35); padding: 20px;
+  }
+  .celebrate.show { display: flex; animation: fadeIn .3s ease; }
+  .celebrate .box {
+    background: var(--card); border-radius: 18px; padding: 18px 20px 16px; max-width: 340px; width: 100%;
+    text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.15); animation: popIn .5s cubic-bezier(.3,1.6,.5,1);
+  }
+  .celebrate svg { width: 220px; max-width: 100%; height: auto; }
+  .celebrate h3 { color: var(--accent); font-size: 18px; margin: 6px 0 2px; }
+  .celebrate p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .celebrate button {
+    border: none; background: var(--accent); color: #fff; border-radius: 18px; padding: 8px 26px; font-size: 15px; cursor: pointer;
+  }
+  .c-bounce { transform-box: fill-box; transform-origin: 50% 100%; animation: bounce .7s ease-in-out infinite alternate; }
+  .c-bounce.d2 { animation-delay: .35s; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes bob { 50% { transform: translateY(-2px); } }
+  @keyframes drift { from { transform: translateX(-90px); } to { transform: translateX(400px); } }
+  @keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  @keyframes wave { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+  @keyframes breathe { 50% { transform: scaleY(1.025); } }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+  @keyframes glow { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: .8; transform: scale(1.15); } }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(10px, -46px) scale(1.1); }
+  }
+  @keyframes twinkle { 50% { transform: scale(.55) rotate(45deg); opacity: .5; } }
+  @keyframes wag { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+  @keyframes look { 0%, 35%, 100% { transform: rotate(0); } 45%, 70% { transform: rotate(-10deg); } }
+  @keyframes flutter-path {
+    0%   { transform: translate(250px, 96px); }
+    25%  { transform: translate(272px, 80px); }
+    50%  { transform: translate(296px, 100px); }
+    75%  { transform: translate(268px, 112px); }
+    100% { transform: translate(250px, 96px); }
+  }
+  @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
+  @keyframes hop { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+  @keyframes step { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+  @keyframes rock { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  @keyframes zzz {
+    0% { opacity: 0; transform: translate(0, 0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(8px, -14px); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } }
+  @keyframes popIn { from { transform: scale(.6); opacity: 0; } }
+  @keyframes bounce { to { transform: translateY(-6px); } }
+
+  @media (max-width: 600px) {
+    .hero { border-radius: 10px; margin-bottom: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
   @media print {
+    .hero, .celebrate, .done-msg { display: none !important; }
     header nav, .tools, .note-btn, footer { display: none !important; }
     header { position: static; }
     .page { display: block !important; page-break-after: always; }
@@ -171,6 +324,223 @@
 </header>
 
 <main class="wrap">
+
+  <!-- ========== 一家人：壮壮、豆豆、晴野和两只猫 ========== -->
+  <div class="hero" aria-label="壮壮、豆豆牵着手，豆豆肚子里是晴野，橘猫胖虎和狸花猫彪彪在草地上陪着">
+    <svg class="scene" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe7d1"/>
+          <stop offset="1" stop-color="#fff8f1"/>
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop offset="0" stop-color="#fff3a6" stop-opacity="1"/>
+          <stop offset="1" stop-color="#fff3a6" stop-opacity="0"/>
+        </radialGradient>
+        <path id="heart" d="M0 3.2 C-6.5 -1.8 -3.4 -7.6 0 -4.2 C3.4 -7.6 6.5 -1.8 0 3.2Z"/>
+        <g id="cloud">
+          <ellipse cx="0" cy="0" rx="16" ry="8" fill="#fff"/>
+          <circle cx="-8" cy="-4" r="7" fill="#fff"/>
+          <circle cx="4" cy="-7" r="9" fill="#fff"/>
+        </g>
+        <path id="tuft" d="M0 0 Q1.5 -9 3 0 Q4.5 -12 6 0 Q7.5 -8 9 0Z" fill="#7fbf6a"/>
+      </defs>
+
+      <!-- 天空 -->
+      <rect width="360" height="190" fill="url(#sky)"/>
+
+      <!-- 晴：会笑的太阳 -->
+      <g transform="translate(318 36)">
+        <g class="sun-rays" stroke="#ffcf5c" stroke-width="3" stroke-linecap="round">
+          <line x1="0" y1="-23" x2="0" y2="-30"/><line x1="0" y1="23" x2="0" y2="30"/>
+          <line x1="-23" y1="0" x2="-30" y2="0"/><line x1="23" y1="0" x2="30" y2="0"/>
+          <line x1="16" y1="16" x2="21" y2="21"/><line x1="-16" y1="-16" x2="-21" y2="-21"/>
+          <line x1="16" y1="-16" x2="21" y2="-21"/><line x1="-16" y1="16" x2="-21" y2="21"/>
+        </g>
+        <g class="sun-face">
+          <circle r="17" fill="#ffc94d"/>
+          <path d="M-8 -2 q2.5 -3 5 0 M3 -2 q2.5 -3 5 0" stroke="#b5762a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M-5 5 q5 5 10 0" stroke="#b5762a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <circle cx="-10" cy="4" r="2.6" fill="#ff9e7a" opacity=".55"/>
+          <circle cx="10" cy="4" r="2.6" fill="#ff9e7a" opacity=".55"/>
+        </g>
+      </g>
+
+      <!-- 云 -->
+      <g class="cloud"><use href="#cloud" x="0" y="30"/></g>
+      <g class="cloud c2"><use href="#cloud" x="0" y="58" transform="scale(.8)"/></g>
+      <g class="cloud c3"><use href="#cloud" x="0" y="22" transform="scale(.6)"/></g>
+
+      <!-- 野：起伏的草地 -->
+      <path d="M0 132 Q90 104 180 128 T360 118 V190 H0Z" fill="#d3ecc6"/>
+      <path d="M0 158 Q100 140 200 156 T360 148 V190 H0Z" fill="#acd89d"/>
+      <use class="grass" href="#tuft" x="16" y="164"/>
+      <use class="grass" href="#tuft" x="92" y="160"/>
+      <use class="grass" href="#tuft" x="160" y="166"/>
+      <use class="grass" href="#tuft" x="236" y="160"/>
+      <use class="grass" href="#tuft" x="330" y="158"/>
+      <use class="grass" href="#tuft" x="40" y="138"/>
+      <use class="grass" href="#tuft" x="250" y="132"/>
+      <g class="flower"><line x1="30" y1="176" x2="30" y2="168" stroke="#6aa85a" stroke-width="1.2"/><circle cx="30" cy="166" r="3" fill="#ff9aa2"/><circle cx="30" cy="166" r="1.2" fill="#ffd166"/></g>
+      <g class="flower"><line x1="230" y1="180" x2="230" y2="171" stroke="#6aa85a" stroke-width="1.2"/><circle cx="230" cy="169" r="3" fill="#ffd166"/><circle cx="230" cy="169" r="1.2" fill="#f28b82"/></g>
+      <g class="flower"><line x1="345" y1="174" x2="345" y2="165" stroke="#6aa85a" stroke-width="1.2"/><circle cx="345" cy="163" r="3" fill="#b8a6ff"/><circle cx="345" cy="163" r="1.2" fill="#ffd166"/></g>
+
+      <!-- 橘猫胖虎：坐着摇尾巴 -->
+      <g class="ocat">
+        <path class="tail-o" d="M74 163 Q93 160 88 139" stroke="#f0993f" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="62" cy="150" rx="16" ry="19" fill="#f4a259"/>
+        <path d="M48 142 q5 2 6 7 M47 151 q5 1 6 6 M76 142 q-5 2 -6 7 M77 151 q-5 1 -6 6" stroke="#df7a35" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="62" cy="156" rx="9" ry="12" fill="#fde3c8"/>
+        <ellipse cx="55" cy="168" rx="5.5" ry="3" fill="#fde3c8"/>
+        <ellipse cx="69" cy="168" rx="5.5" ry="3" fill="#fde3c8"/>
+        <polygon points="49,121 51,103 61,114" fill="#f4a259"/>
+        <polygon points="75,121 73,103 63,114" fill="#f4a259"/>
+        <polygon points="52,117 53,107 58,113" fill="#ffb6a3"/>
+        <polygon points="72,117 71,107 66,113" fill="#ffb6a3"/>
+        <circle cx="62" cy="126" r="14" fill="#f4a259"/>
+        <path d="M58 114 l1 5 M62 113 v6 M66 114 l-1 5" stroke="#df7a35" stroke-width="1.8" stroke-linecap="round"/>
+        <ellipse cx="62" cy="132" rx="6.5" ry="4.5" fill="#fde3c8"/>
+        <ellipse class="blink" cx="56.5" cy="125" rx="1.9" ry="2.5" fill="#2f2a28"/>
+        <ellipse class="blink" cx="67.5" cy="125" rx="1.9" ry="2.5" fill="#2f2a28"/>
+        <path d="M60.5 130 h3 l-1.5 1.8z" fill="#f07c86"/>
+        <path d="M59 133.5 q1.5 1.5 3 0 q1.5 1.5 3 0" stroke="#7a4a2a" stroke-width=".9" fill="none"/>
+        <path d="M51 130 h-7 M51 133 l-6 2 M73 130 h7 M73 133 l6 2" stroke="#c9844a" stroke-width=".7"/>
+      </g>
+      <text class="s-name" x="62" y="184">胖虎</text>
+
+      <!-- 壮壮：挥手、牵着豆豆 -->
+      <g class="dad">
+        <rect x="121" y="142" width="7" height="24" rx="3" fill="#3d4a5c"/>
+        <rect x="132" y="142" width="7" height="24" rx="3" fill="#3d4a5c"/>
+        <ellipse cx="124" cy="167" rx="6" ry="3" fill="#2b2b2b"/>
+        <ellipse cx="136" cy="167" rx="6" ry="3" fill="#2b2b2b"/>
+        <g class="wave">
+          <line x1="114" y1="110" x2="103" y2="91" stroke="#5b8def" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="101.5" cy="87.5" r="4.6" fill="#ffdcbf"/>
+        </g>
+        <line x1="146" y1="112" x2="157" y2="132" stroke="#5b8def" stroke-width="8" stroke-linecap="round"/>
+        <rect x="114" y="103" width="32" height="44" rx="11" fill="#5b8def"/>
+        <path d="M124 104 q6 6 12 0" stroke="#4a78d1" stroke-width="2" fill="none"/>
+        <circle cx="130" cy="86" r="17" fill="#ffdcbf"/>
+        <path d="M113 86 Q111 66 130 65 Q149 66 147 86 Q143 75 134 75 Q131 70 126 75 Q117 75 113 86Z" fill="#2f2a28"/>
+        <ellipse class="blink b2" cx="124" cy="88" rx="1.9" ry="2.3" fill="#2f2a28"/>
+        <ellipse class="blink b2" cx="136" cy="88" rx="1.9" ry="2.3" fill="#2f2a28"/>
+        <path d="M125 95 Q130 99.5 135 95" stroke="#8a4b3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="119" cy="93.5" r="3" fill="#ff9e9e" opacity=".5"/>
+        <circle cx="141" cy="93.5" r="3" fill="#ff9e9e" opacity=".5"/>
+      </g>
+      <text class="s-name" x="130" y="184">壮壮</text>
+
+      <!-- 牵着的两只手 -->
+      <circle cx="159.5" cy="135" r="4.6" fill="#ffdcbf"/>
+
+      <!-- 豆豆：肚子里是晴野 -->
+      <g class="mom">
+        <circle cx="195" cy="61" r="7.5" fill="#6b4226"/>
+        <path d="M178 86 Q176 64 195 64 Q214 64 212 86 L215 108 Q206 102 204 93 L186 93 Q184 102 175 108Z" fill="#6b4226"/>
+        <rect x="188" y="148" width="6" height="18" rx="3" fill="#ffdcbf"/>
+        <rect x="198" y="148" width="6" height="18" rx="3" fill="#ffdcbf"/>
+        <ellipse cx="190" cy="167" rx="5.5" ry="3" fill="#e26d6d"/>
+        <ellipse cx="202" cy="167" rx="5.5" ry="3" fill="#e26d6d"/>
+        <line x1="184" y1="110" x2="163" y2="133" stroke="#f28b82" stroke-width="7" stroke-linecap="round"/>
+        <path d="M183 104 Q195 98 207 104 L214 150 Q195 157 176 150Z" fill="#f28b82"/>
+        <ellipse cx="208" cy="131" rx="13" ry="15" fill="#f28b82"/>
+        <ellipse cx="210" cy="129" rx="8" ry="10" fill="#f7a59d"/>
+        <circle class="belly-glow" cx="210" cy="130" r="11" fill="url(#glow)"/>
+        <g transform="translate(210 130)"><use class="belly-heart" href="#heart" fill="#e0607e"/></g>
+        <line x1="206" y1="110" x2="216" y2="121" stroke="#f28b82" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="217" cy="123" r="4.2" fill="#ffdcbf"/>
+        <circle cx="195" cy="84" r="16" fill="#ffdcbf"/>
+        <path d="M179 83 Q180 66 195 66 Q210 66 211 83 Q205 73 197 76 Q190 71 179 83Z" fill="#6b4226"/>
+        <circle cx="207" cy="70" r="3.2" fill="#ffd166"/>
+        <circle cx="207" cy="70" r="1.3" fill="#f28b82"/>
+        <ellipse class="blink b3" cx="189.5" cy="86" rx="1.8" ry="2.2" fill="#2f2a28"/>
+        <ellipse class="blink b3" cx="200.5" cy="86" rx="1.8" ry="2.2" fill="#2f2a28"/>
+        <path d="M191 92.5 Q195 96.5 199 92.5" stroke="#b5524b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="185" cy="91" r="3" fill="#ff9e9e" opacity=".55"/>
+        <circle cx="205" cy="91" r="3" fill="#ff9e9e" opacity=".55"/>
+      </g>
+      <text class="s-name" x="195" y="184">豆豆</text>
+
+      <!-- 从肚子里冒出的小爱心 -->
+      <g transform="translate(212 120)"><use class="fh" href="#heart" fill="#f28b82"/></g>
+      <g transform="translate(207 122)"><use class="fh f2" href="#heart" fill="#ffb3c1"/></g>
+      <g transform="translate(215 124)"><use class="fh f3" href="#heart" fill="#e0607e"/></g>
+      <path class="twinkle" d="M233 108 l1.6 3.4 l3.4 1.6 l-3.4 1.6 l-1.6 3.4 l-1.6 -3.4 l-3.4 -1.6 l3.4 -1.6z" fill="#ffc94d"/>
+      <text class="s-baby" x="225" y="132">晴野</text>
+
+      <!-- 狸花猫彪彪：趴着看蝴蝶 -->
+      <path class="tail-t" d="M303 160 Q322 158 318 142" stroke="#8d7b66" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M316 150 l4 1 M318 145 l4 -1" stroke="#4f4436" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="290" cy="156" rx="21" ry="12" fill="#a08f78"/>
+      <path d="M282 145 q3 8 0 19 M291 144 q3 9 0 20 M300 146 q3 8 0 17" stroke="#5e5141" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="270" cy="167" rx="6.5" ry="3" fill="#b4a48d"/>
+      <ellipse cx="281" cy="167.5" rx="6" ry="3" fill="#b4a48d"/>
+      <g class="tabby-head">
+        <polygon points="259,135 259,118 268,129" fill="#a08f78"/>
+        <polygon points="283,135 284,118 275,129" fill="#a08f78"/>
+        <polygon points="261,131 261,122 266,128" fill="#e9b5a8"/>
+        <polygon points="281,131 282,122 277,128" fill="#e9b5a8"/>
+        <circle cx="271" cy="140" r="12.5" fill="#a08f78"/>
+        <path d="M264 133 l2 -4.5 l2.5 3.5 l2.5 -3.5 l2.5 3.5 l2.5 -3.5 l2 4.5" stroke="#4f4436" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <path d="M259 141 h4 M259 144 l4 -1 M283 141 h-4 M283 144 l-4 -1" stroke="#4f4436" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="271" cy="146" rx="5.5" ry="3.8" fill="#d8cbb6"/>
+        <g class="blink b4">
+          <circle cx="266" cy="139" r="2.5" fill="#9ccc65"/>
+          <circle cx="276" cy="139" r="2.5" fill="#9ccc65"/>
+          <ellipse cx="266" cy="138.6" rx=".9" ry="2" fill="#2f2a28"/>
+          <ellipse cx="276" cy="138.6" rx=".9" ry="2" fill="#2f2a28"/>
+        </g>
+        <path d="M269.6 143.4 h2.8 l-1.4 1.6z" fill="#e58a8a"/>
+        <path d="M268.5 146.6 q1.25 1.2 2.5 0 q1.25 1.2 2.5 0" stroke="#4f4436" stroke-width=".8" fill="none"/>
+      </g>
+      <text class="s-name" x="290" y="184">彪彪</text>
+
+      <!-- 蝴蝶 -->
+      <g class="butterfly">
+        <ellipse class="wing l" cx="-3" cy="0" rx="3.5" ry="4.5" fill="#b8a6ff"/>
+        <ellipse class="wing r" cx="3" cy="0" rx="3.5" ry="4.5" fill="#d3c6ff"/>
+        <rect x="-.6" y="-3.5" width="1.2" height="7" rx=".6" fill="#5e5141"/>
+      </g>
+    </svg>
+
+    <div class="trail">
+      <div class="trail-track" id="trail">
+        <div class="trail-fill"></div>
+        <div class="walker" id="walker">
+          <svg viewBox="0 0 40 28" aria-hidden="true">
+            <path class="wtail" d="M9 15 Q2 11 4 3" stroke="#f0993f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect class="leg" x="11" y="17" width="3" height="9" rx="1.5" fill="#e8913f"/>
+            <rect class="leg alt" x="15" y="17" width="3" height="9" rx="1.5" fill="#e8913f"/>
+            <rect class="leg alt" x="24" y="17" width="3" height="9" rx="1.5" fill="#e8913f"/>
+            <rect class="leg" x="28" y="17" width="3" height="9" rx="1.5" fill="#e8913f"/>
+            <ellipse cx="20" cy="15" rx="11.5" ry="6.5" fill="#f4a259"/>
+            <path d="M15 9.5 q1.2 4 0 8 M19.5 8.8 q1.2 4.5 0 9 M24 9.5 q1.2 4 0 8" stroke="#df7a35" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <polygon points="26,7 27,0.5 30.5,5" fill="#f4a259"/>
+            <polygon points="32,5 35.5,0.5 36.5,7" fill="#f4a259"/>
+            <circle cx="31.5" cy="10" r="6" fill="#f4a259"/>
+            <circle cx="33.6" cy="9.4" r=".95" fill="#2f2a28"/>
+            <circle cx="37.2" cy="11.4" r=".8" fill="#f07c86"/>
+            <g transform="translate(33 -1)"><use class="walker-heart" href="#heart" fill="#e0607e"/></g>
+          </svg>
+        </div>
+      </div>
+      <div class="crib" aria-hidden="true">
+        <svg viewBox="0 0 40 32">
+          <path class="twinkle" d="M33 3 l1.2 2.4 l2.4 1.2 l-2.4 1.2 l-1.2 2.4 l-1.2 -2.4 l-2.4 -1.2 l2.4 -1.2z" fill="#ffc94d"/>
+          <g class="rock">
+            <line x1="20" y1="2" x2="20" y2="10" stroke="#d9b48f" stroke-width="1.5"/>
+            <path d="M5 14 H35 Q35 28 20 28 Q5 28 5 14Z" fill="#ffd6a5"/>
+            <path d="M5 14 H35" stroke="#e8b07d" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M10 18 v6 M15 18 v8 M20 18 v8 M25 18 v8 M30 18 v6" stroke="#f0c48f" stroke-width="1.2"/>
+            <use href="#heart" x="20" y="9" fill="#f28b82"/>
+          </g>
+        </svg>
+        <span>晴野</span>
+      </div>
+    </div>
+    <div class="trail-text" id="trail-text">晴野的待产包</div>
+  </div>
 
   <!-- ========== 一、住院所需物品 ========== -->
   <div class="page active" id="p-ward">
@@ -372,6 +742,50 @@
 
 </main>
 
+<!-- 全部备齐时的庆祝 -->
+<div class="celebrate" id="celebrate" role="dialog" aria-modal="true">
+  <div class="box">
+    <svg viewBox="0 0 220 120" aria-hidden="true">
+      <g transform="translate(110 46)"><g class="sun-rays" stroke="#ffcf5c" stroke-width="3" stroke-linecap="round">
+        <line x1="0" y1="-34" x2="0" y2="-44"/><line x1="0" y1="34" x2="0" y2="44"/>
+        <line x1="-34" y1="0" x2="-44" y2="0"/><line x1="34" y1="0" x2="44" y2="0"/>
+        <line x1="24" y1="24" x2="31" y2="31"/><line x1="-24" y1="-24" x2="-31" y2="-31"/>
+        <line x1="24" y1="-24" x2="31" y2="-31"/><line x1="-24" y1="24" x2="-31" y2="31"/>
+      </g></g>
+      <circle cx="110" cy="46" r="26" fill="#ffe08a"/>
+      <path class="belly-heart" d="M110 61 C84 41 96.4 17.8 110 31.4 C123.6 17.8 136 41 110 61Z" fill="#e0607e"/>
+      <!-- 胖虎（橘猫）头 -->
+      <g class="c-bounce">
+        <polygon points="36,86 38,64 50,78" fill="#f4a259"/>
+        <polygon points="72,86 70,64 58,78" fill="#f4a259"/>
+        <circle cx="54" cy="92" r="20" fill="#f4a259"/>
+        <path d="M49 75 l1 6 M54 74 v7 M59 75 l-1 6" stroke="#df7a35" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="54" cy="100" rx="9" ry="6" fill="#fde3c8"/>
+        <path d="M44 91 q3 -3 6 0 M58 91 q3 -3 6 0" stroke="#2f2a28" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M52 97 h4 l-2 2z" fill="#f07c86"/>
+        <path d="M50 101 q2 2 4 0 q2 2 4 0" stroke="#7a4a2a" stroke-width="1" fill="none"/>
+        <circle cx="42" cy="98" r="3.4" fill="#ff9e9e" opacity=".5"/>
+        <circle cx="66" cy="98" r="3.4" fill="#ff9e9e" opacity=".5"/>
+      </g>
+      <!-- 彪彪（狸花）头 -->
+      <g class="c-bounce d2">
+        <polygon points="148,86 150,64 162,78" fill="#a08f78"/>
+        <polygon points="184,86 182,64 170,78" fill="#a08f78"/>
+        <circle cx="166" cy="92" r="20" fill="#a08f78"/>
+        <path d="M157 80 l3 -6 l3 5 l3 -5 l3 5 l3 -5 l3 6" stroke="#4f4436" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+        <path d="M146 93 h6 M146 97 l6 -1 M186 93 h-6 M186 97 l-6 -1" stroke="#4f4436" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="166" cy="100" rx="9" ry="6" fill="#d8cbb6"/>
+        <path d="M156 91 q3 -3 6 0 M170 91 q3 -3 6 0" stroke="#2f2a28" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M164 97 h4 l-2 2z" fill="#e58a8a"/>
+        <path d="M162 101 q2 2 4 0 q2 2 4 0" stroke="#4f4436" stroke-width="1" fill="none"/>
+      </g>
+    </svg>
+    <h3>晴野的待产包全部备齐啦！</h3>
+    <p>壮壮、豆豆、胖虎和彪彪，都在等你来 ♡</p>
+    <button type="button" id="celebrate-ok">好哒</button>
+  </div>
+</div>
+
 <footer>记录只保存在本浏览器中；换设备或清理浏览器数据前，请先“导出记录”备份。</footer>
 
 <script>
@@ -416,7 +830,12 @@
     li._render = render;
 
     cb.addEventListener('change', function () {
-      rec(id).checked = cb.checked; save(); render(); updateCounts();
+      rec(id).checked = cb.checked; save(); render();
+      if (cb.checked) {
+        var r = cb.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2, 5, 40);
+      }
+      updateCounts(true);
     });
     btn.addEventListener('click', function () {
       ta.classList.toggle('show');
@@ -428,23 +847,109 @@
     render();
   });
 
-  function updateCounts() {
+  // 每个有勾选项的分组，加一条“备齐啦”的睡觉小猫提示（隐藏已准备时显示）
+  var SLEEP_CAT =
+    '<svg viewBox="0 0 64 40" aria-hidden="true">' +
+      '<text class="zzz" x="44" y="12">z</text><text class="zzz z2" x="48" y="9">z</text><text class="zzz z3" x="52" y="6">Z</text>' +
+      '<g class="sleep-breathe">' +
+        '<path d="M10 34 Q2 30 8 24" stroke="#f0993f" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="28" cy="29" rx="20" ry="9" fill="#f4a259"/>' +
+        '<path d="M20 21 q2 5 0 11 M28 20 q2 6 0 12 M36 21 q2 5 0 11" stroke="#df7a35" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+        '<polygon points="38,22 39,12 45,19" fill="#f4a259"/><polygon points="48,22 50,12 53,20" fill="#f4a259"/>' +
+        '<circle cx="45" cy="26" r="8.5" fill="#f4a259"/>' +
+        '<path d="M40 26 q2 2 4 0 M46.5 26 q2 2 4 0" stroke="#2f2a28" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="45" cy="29.5" r=".9" fill="#f07c86"/>' +
+      '</g>' +
+    '</svg>';
+  var sections = [];
+  document.querySelectorAll('section.card').forEach(function (sec) {
+    if (!sec.querySelector('ul.items li[data-id]')) return;
+    var msg = document.createElement('div');
+    msg.className = 'done-msg';
+    msg.innerHTML = SLEEP_CAT + '<span>这一组都准备好啦，胖虎可以安心睡觉了</span>';
+    var h2 = sec.querySelector('h2');
+    h2.parentNode.insertBefore(msg, h2.nextSibling);
+    sections.push({ el: sec, wasDone: false });
+  });
+
+  var wasAllDone = false;
+  function updateCounts(byUser) {
     var total = 0, done = 0;
-    document.querySelectorAll('section.card').forEach(function (sec) {
+    sections.forEach(function (s) {
+      var sec = s.el;
       var c = sec.querySelector('h2 .count');
-      var items = sec.querySelectorAll('ul.items li[data-id]');
-      if (!items.length) return;
+      var n = sec.querySelectorAll('ul.items li[data-id]').length;
       var d = sec.querySelectorAll('ul.items li.checked').length;
-      total += items.length; done += d;
+      var isDone = d === n;
+      total += n; done += d;
       if (c) {
-        c.textContent = d + ' / ' + items.length;
-        c.classList.toggle('done', d === items.length);
+        c.textContent = d + ' / ' + n;
+        c.classList.toggle('done', isDone);
       }
+      sec.classList.toggle('all-done', isDone);
+      if (byUser && isDone && !s.wasDone && c) {
+        var r = c.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2, 16, 110);
+      }
+      s.wasDone = isDone;
     });
     document.getElementById('progress').textContent = '已准备 ' + done + ' / ' + total;
     document.getElementById('bar').style.width = (total ? done / total * 100 : 0) + '%';
+
+    // 胖虎沿着小路走向晴野的摇篮
+    var p = total ? done / total : 0;
+    var allDone = total > 0 && done === total;
+    document.getElementById('trail').style.setProperty('--p', p);
+    document.getElementById('walker').classList.toggle('arrived', allDone);
+    document.getElementById('trail-text').innerHTML = allDone
+      ? '胖虎已经走到<b>晴野</b>的小摇篮旁边啦，待产包全部备齐 ✓'
+      : '壮壮和豆豆给<b>晴野</b>准备的待产包：已备好 <b>' + done + '</b> / ' + total + ' 件';
+    if (byUser && allDone && !wasAllDone) celebrate();
+    wasAllDone = allDone;
   }
   updateCounts();
+
+  // 飘散的小爪印和爱心
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PAW = '<svg viewBox="0 0 20 20"><ellipse cx="10" cy="13.5" rx="5" ry="4.2"/><circle cx="4.3" cy="7.8" r="2.2"/>' +
+            '<circle cx="8" cy="4.4" r="2.2"/><circle cx="12" cy="4.4" r="2.2"/><circle cx="15.7" cy="7.8" r="2.2"/></svg>';
+  var HEART = '<svg viewBox="-8 -8 16 16"><path d="M0 4.5 C-8.5 -2 -4.5 -10 0 -5.5 C4.5 -10 8.5 -2 0 4.5Z"/></svg>';
+  var COLORS = ['#f4a259', '#e0607e', '#f28b82', '#ffc94d', '#a08f78', '#9ccc65'];
+  function burst(x, y, n, dist) {
+    if (REDUCED) return;
+    for (var i = 0; i < n; i++) {
+      var el = document.createElement('div');
+      el.className = 'particle';
+      el.innerHTML = Math.random() < .5 ? PAW : HEART;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.fill = COLORS[Math.floor(Math.random() * COLORS.length)];
+      document.body.appendChild(el);
+      var ang = Math.random() * Math.PI * 2;
+      var r = dist * (.5 + Math.random() * .6);
+      var dx = Math.cos(ang) * r, dy = Math.sin(ang) * r - dist * .35;
+      var rot = (Math.random() - .5) * 120;
+      var sc = .7 + Math.random() * .7;
+      var anim = el.animate([
+        { transform: 'translate(0,0) scale(.3) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ') rotate(' + rot + 'deg)', opacity: 1, offset: .7 },
+        { transform: 'translate(' + dx + 'px,' + (dy + 14) + 'px) scale(' + sc + ') rotate(' + rot + 'deg)', opacity: 0 }
+      ], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.3,1)' });
+      anim.onfinish = (function (e) { return function () { e.remove(); }; })(el);
+    }
+  }
+
+  // 全部备齐：弹出庆祝
+  var celebrateEl = document.getElementById('celebrate');
+  function celebrate() {
+    celebrateEl.classList.add('show');
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    burst(cx, cy, 30, 170);
+    setTimeout(function () { burst(cx, cy - 60, 20, 140); }, 450);
+  }
+  function closeCelebrate() { celebrateEl.classList.remove('show'); }
+  document.getElementById('celebrate-ok').addEventListener('click', closeCelebrate);
+  celebrateEl.addEventListener('click', function (e) { if (e.target === celebrateEl) closeCelebrate(); });
 
   // 页签切换
   var navBtns = document.querySelectorAll('#nav button');
